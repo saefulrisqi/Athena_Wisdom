@@ -12,7 +12,7 @@ $urutanAcak = @(
     @{s="dynamic"; t=1}, @{s="dynamic"; t=2}, @{s="dynamic"; t=4}, @{s="dynamic"; t=8}
 ) | Get-Random -Count 8
 
-Write-Host "Memulai pengujian Laptop B (Logical Processors: $logicalCores)..." -ForegroundColor Cyan
+Write-Host "Memulai pengujian Laptop (Logical Processors: $logicalCores)..." -ForegroundColor Cyan
 
 foreach ($cfg in $urutanAcak) {
     $s = $cfg.s
@@ -85,20 +85,20 @@ $urutanTabel = @(
     @{s="dynamic"; t=1}, @{s="dynamic"; t=2}, @{s="dynamic"; t=4}, @{s="dynamic"; t=8}
 )
 
-$outFile = "siap_paste_laptop_B.txt"
-"=== HASIL LAPTOP B (SIAP COPY-PASTE KE GOOGLE SHEETS) ===" | Out-File -Encoding utf8 $outFile
+$outFile = "siap_paste_laptop.txt"
+"=== HASIL LAPTOP (SIAP COPY-PASTE KE GOOGLE SHEETS) ===" | Out-File -Encoding utf8 $outFile
 
-"`n--- [BLOK 1] WAKTU EKSEKUSI (Copy 8 baris di bawah -> Paste di Kolom D baris pertama Laptop B) ---" | Out-File -Append -Encoding utf8 $outFile
+"`n--- [BLOK 1] WAKTU EKSEKUSI (Copy 8 baris di bawah -> Paste di Kolom D baris pertama laptop) ---" | Out-File -Append -Encoding utf8 $outFile
 foreach ($row in $urutanTabel) {
     $hasilMap["$($row.s)-$($row.t)"].Waktu | Out-File -Append -Encoding utf8 $outFile
 }
 
-"`n--- [BLOK 2] CPU UTILIZATION % (Copy 8 baris di bawah -> Paste di Kolom L baris pertama Laptop B) ---" | Out-File -Append -Encoding utf8 $outFile
+"`n--- [BLOK 2] CPU UTILIZATION % (Copy 8 baris di bawah -> Paste di Kolom L baris pertama Laptop) ---" | Out-File -Append -Encoding utf8 $outFile
 foreach ($row in $urutanTabel) {
     $hasilMap["$($row.s)-$($row.t)"].Cpu | Out-File -Append -Encoding utf8 $outFile
 }
 
-"`n--- [BLOK 3] JUMLAH PRIMA (Copy 8 baris di bawah -> Paste di Kolom R baris pertama Laptop B) ---" | Out-File -Append -Encoding utf8 $outFile
+"`n--- [BLOK 3] JUMLAH PRIMA (Copy 8 baris di bawah -> Paste di Kolom R baris pertama Laptop) ---" | Out-File -Append -Encoding utf8 $outFile
 foreach ($row in $urutanTabel) {
     $hasilMap["$($row.s)-$($row.t)"].Prima | Out-File -Append -Encoding utf8 $outFile
 }

@@ -51,4 +51,35 @@ Pilihan desain lain: buffer segmen dialokasikan satu kali per thread dan dipakai
 - Kompilasi `-Wall -Wextra -Wpedantic` tanpa peringatan; ThreadSanitizer dan AddressSanitizer/UBSan tanpa temuan.
 - Argumen tidak valid (strategi salah, thread 3/0, N kosong/negatif/non-angka/overflow, argumen berlebih) ditolak dengan exit code 2.
 
-Log lengkap: `pilot_log.txt`. Catatan: waktu di log berasal dari lingkungan pengembangan, bukan laptop tim; waktu run 1 thread untuk laporan pilot harus diambil dari laptop masing-masing.
+## Otomatisasi Pengambilan Data (`Running.ps1`)
+
+Selain menjalankan `benchmark.exe` secara manual satu per satu, repositori ini menyediakan skrip otomasi PowerShell (**`Running.ps1`**) untuk mempercepat proses pengambilan data eksperimen utama di seluruh laptop penguji (Laptop A, B, dan C) secara seragam.
+
+### Fitur & Alur Kerja Skrip
+
+1. **Pengacakan Urutan (*Randomized Run*):** Mengacak urutan pengujian dari 8 kombinasi konfigurasi (`static` & `dynamic` × `1, 2, 4, 8` thread) untuk mencegah bias kenaikan suhu prosesor (*thermal throttling*).
+2. **Protokol Warm-up & Pengulangan:** Menjalankan **1× *warm-up*** (hasil diabaikan) diikuti **5× pengukuran resmi (`Rep 1` – `Rep 5`)** pada setiap konfigurasi, lengkap dengan jeda pendinginan antar-eksekusi.
+3. **Pengukuran CPU Utilization Presisi:** Karena waktu eksekusi program lebih singkat dari *refresh rate* Task Manager (1 detik), skrip menghitung utilisasi CPU secara otomatis menggunakan rasio waktu prosesor Windows:
+   $$\text{CPU Utilization (\%)} = \frac{\text{TotalProcessorTime}}{\text{WallTime} \times \text{LogicalProcessors}} \times 100\%$$
+4. **Penyusunan Output Siap *Copy-Paste*:** Meskipun dieksekusi secara acak, hasil akhir otomatis diurutkan kembali mengikuti struktur baris spreadsheet (`static` 1–8 lalu `dynamic` 1–8) dan disimpan ke dalam file **`siap_paste_laptop.txt`**.
+
+---
+
+### Prasyarat Sebelum Pengujian
+
+Pastikan seluruh kondisi berikut terpenuhi agar data antar-laptop valid dan konsisten:
+
+- [ ] File `Running.ps1` dan `benchmark.exe` berada di dalam **folder yang sama**.
+- [ ] Laptop terhubung ke **charger** (`Charger: Ya`).
+- [ ] Mode daya Windows diatur ke **Best Performance / High Performance**.
+- [ ] Aplikasi berat di latar belakang (browser, IDE, pemutar media, dll.) sudah **ditutup**.
+
+---
+
+### Cara Menjalankan
+
+1. Buka **PowerShell** pada folder tempat `benchmark.exe` dan `Running.ps1` tersimpan.
+2. Jalankan perintah berikut (menggunakan flag `-ExecutionPolicy Bypass` agar skrip berjalan tanpa terblokir kebijakan keamanan default Windows):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\Running.ps1
